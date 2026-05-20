@@ -151,11 +151,11 @@ export default function Catalog(): React.JSX.Element {
         <span>ACOTACIÓN MILIMÉTRICA PREVENTIVA</span>
       </div>
 
-      <div className="max-w-7xl mx-auto space-y-14 relative z-10">
+      <div className="max-w-7xl mx-auto space-y-10 md:space-y-14 relative z-10">
         
         {/* CABECERA DE SECCIÓN CON DISEÑO EDITORIAL SUPER POTENTE */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-10 border-b border-[#0D2C54]/15 pb-8">
-          <div className="space-y-4 max-w-2xl text-left">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 md:gap-10 border-b border-[#0D2C54]/15 pb-6 md:pb-8">
+          <div className="space-y-3 md:space-y-4 max-w-2xl text-left">
             <span className="text-[9px] font-mono uppercase tracking-[0.25em] text-[#C5A85A] font-black block">
               PORTAFOLIO EXCLUSIVO CERTIFICADO
             </span>
@@ -171,14 +171,14 @@ export default function Catalog(): React.JSX.Element {
             </p>
           </div>
 
-          {/* SELECTORES DE FILTRADO INTERACTIVOS */}
-          <div className="flex flex-wrap gap-2.5 pt-2 lg:pt-0">
+          {/* SELECTORES DE FILTRADO INTERACTIVOS - CARRUSEL DESLIZABLE HASTA SM */}
+          <div className="w-full lg:w-auto overflow-x-auto whitespace-nowrap scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 flex sm:flex-wrap gap-2 pt-2 lg:pt-0">
             {(['todos', 'carrasco', 'pocitos', 'punta'] as const).map((barrio) => (
               <button
                 key={barrio}
                 type="button"
                 onClick={() => setFilter(barrio)}
-                className={`px-6 py-3.5 font-mono text-[9px] uppercase tracking-widest transition-all cursor-pointer font-black rounded-none ${
+                className={`px-4 py-3 xs:px-6 xs:py-3.5 font-mono text-[8.5px] xs:text-[9px] uppercase tracking-widest transition-all cursor-pointer font-black rounded-none shrink-0 ${
                   filter === barrio 
                     ? 'bg-[#0D2C54] text-white border-2 border-[#0D2C54] shadow-[4px_4px_0px_#C5A85A]' 
                     : 'border border-[#0D2C54]/15 text-[#5C626A] hover:border-[#0D2C54]/35 bg-white/80 hover:bg-white'
@@ -191,19 +191,24 @@ export default function Catalog(): React.JSX.Element {
         </div>
 
         {/* GRILLA DE TARJETAS DE PROPIEDADES (DISEÑO MÓVIL ESPECTACULAR: SNAP SCROLL CON GESTO TÁCTIL) */}
-        <div className="flex overflow-x-auto gap-8 pb-6 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 md:grid md:grid-cols-3 md:gap-8 md:overflow-x-visible md:px-0 md:mx-0">
+        <div className="flex overflow-x-auto gap-6 sm:gap-8 pb-6 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 md:grid md:grid-cols-3 md:gap-8 md:overflow-x-visible md:px-0 md:mx-0">
           {filteredPropiedades.map((prop) => (
             <div 
               key={prop.id}
               onMouseEnter={() => setHoveredCard(prop.id)}
               onMouseLeave={() => setHoveredCard(null)}
-              className="snap-center shrink-0 w-[88vw] sm:w-[50vw] md:w-auto bg-[#FCFCFA] border border-[#0D2C54]/12 shadow-premium overflow-hidden transition-all duration-[700ms] hover:-translate-y-3 hover:shadow-[0_30px_70px_-15px_rgba(13,44,84,0.16)] flex flex-col justify-between group rounded-none"
+              className="snap-center shrink-0 w-[86vw] sm:w-[50vw] md:w-auto bg-[#FCFCFA] border border-[#0D2C54]/12 shadow-premium overflow-hidden transition-all duration-[700ms] hover:-translate-y-3 hover:shadow-[0_30px_70px_-15px_rgba(13,44,84,0.16)] flex flex-col justify-between group rounded-none"
             >
               {/* CONTENEDOR DE IMAGEN CON ZOOM FOTORREALISTA */}
-              <div className="relative h-64 overflow-hidden bg-slate-100 cursor-pointer">
+              <div 
+                onClick={() => {
+                  setMobileActivePlan(mobileActivePlan === prop.id ? null : prop.id);
+                }}
+                className="relative h-64 overflow-hidden bg-slate-100 cursor-pointer"
+              >
                 
                 {/* PLANO TÉCNICO INTERACTIVE SUPERPUESTO */}
-                <div className={`absolute inset-0 bg-[#FAF9F6]/98 z-20 p-6 flex flex-col justify-between transition-all duration-[600ms] ${
+                <div className={`absolute inset-0 bg-[#FAF9F6]/98 z-20 p-5 xs:p-6 flex flex-col justify-between transition-all duration-[600ms] ${
                   hoveredCard === prop.id || mobileActivePlan === prop.id 
                     ? 'opacity-100 translate-y-0' 
                     : 'opacity-0 translate-y-8 pointer-events-none'
@@ -226,7 +231,7 @@ export default function Catalog(): React.JSX.Element {
                     <div className="absolute left-0 right-0 top-1/2 h-[1px] border-t border-dashed border-[#0D2C54]/10 pointer-events-none" />
                   </div>
 
-                  <div className="text-[9.5px] font-mono text-[#5C626A] border-t border-[#0D2C54]/10 pt-3 leading-relaxed text-left">
+                  <div className="text-[9px] xs:text-[9.5px] font-mono text-[#5C626A] border-t border-[#0D2C54]/10 pt-3 leading-relaxed text-left">
                     Alineación catastral certificada. Los linderos y metros declarados en la escritura coinciden milimétricamente con el catastro real de Uruguay.
                   </div>
                 </div>
@@ -274,7 +279,7 @@ export default function Catalog(): React.JSX.Element {
               </div>
 
               {/* CUERPO TÉCNICO DE LA PROPIEDAD */}
-              <div className="p-6 sm:p-8 space-y-6 flex-grow flex flex-col justify-between bg-white relative">
+              <div className="p-5 xs:p-6 sm:p-8 space-y-5 sm:space-y-6 flex-grow flex flex-col justify-between bg-white relative">
                 
                 {/* LÍNEAS DE COTAS SUTILES */}
                 <div className="space-y-4">
@@ -309,9 +314,9 @@ export default function Catalog(): React.JSX.Element {
 
                   <div className="space-y-3">
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-[10px] font-mono">
-                        <span className="text-[#5C626A]">Agrimensura / Catastro:</span>
-                        <span className="text-[#0D2C54] font-black">{prop.reporte.catastro.substring(0, 32)}...</span>
+                      <div className="flex items-center justify-between text-[10px] font-mono gap-2">
+                        <span className="text-[#5C626A] shrink-0">Agrimensura / Catastro:</span>
+                        <span className="text-[#0D2C54] font-black truncate max-w-[120px] xs:max-w-[170px] sm:max-w-none text-right">{prop.reporte.catastro}</span>
                       </div>
                       <div className="w-full bg-[#0D2C54]/5 h-[3px] rounded-full overflow-hidden">
                         <div className="bg-[#2C6E49] h-full" style={{ width: `${prop.reporte.catastroScore}%` }} />
@@ -319,9 +324,9 @@ export default function Catalog(): React.JSX.Element {
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-[10px] font-mono">
-                        <span className="text-[#5C626A]">Tracto Dominial (30a):</span>
-                        <span className="text-[#0D2C54] font-black">{prop.reporte.titulos.substring(0, 32)}...</span>
+                      <div className="flex items-center justify-between text-[10px] font-mono gap-2">
+                        <span className="text-[#5C626A] shrink-0">Tracto Dominial (30a):</span>
+                        <span className="text-[#0D2C54] font-black truncate max-w-[120px] xs:max-w-[170px] sm:max-w-none text-right">{prop.reporte.titulos}</span>
                       </div>
                       <div className="w-full bg-[#0D2C54]/5 h-[3px] rounded-full overflow-hidden">
                         <div className="bg-[#2C6E49] h-full" style={{ width: `${prop.reporte.titulosScore}%` }} />
@@ -329,9 +334,9 @@ export default function Catalog(): React.JSX.Element {
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-[10px] font-mono">
-                        <span className="text-[#5C626A]">Tributación DGI / IMM:</span>
-                        <span className="text-[#0D2C54] font-black">{prop.reporte.tributos.substring(0, 32)}...</span>
+                      <div className="flex items-center justify-between text-[10px] font-mono gap-2">
+                        <span className="text-[#5C626A] shrink-0">Tributación DGI / IMM:</span>
+                        <span className="text-[#0D2C54] font-black truncate max-w-[120px] xs:max-w-[170px] sm:max-w-none text-right">{prop.reporte.tributos}</span>
                       </div>
                       <div className="w-full bg-[#0D2C54]/5 h-[3px] rounded-full overflow-hidden">
                         <div className="bg-[#2C6E49] h-full" style={{ width: `${prop.reporte.tributosScore}%` }} />
@@ -342,7 +347,7 @@ export default function Catalog(): React.JSX.Element {
               </div>
 
               {/* BOTÓN DE RESERVA DE VISITA AUDITADA */}
-              <div className="px-6 pb-6 sm:px-8 sm:pb-8 bg-white">
+              <div className="px-5 pb-5 xs:px-6 xs:pb-6 sm:px-8 sm:pb-8 bg-white">
                 <button 
                   type="button"
                   onClick={() => alert('Reservando tu visita certificada. Un escribano LOMAX redactará la seña blindada bajo el marco legal de la LUC.')}

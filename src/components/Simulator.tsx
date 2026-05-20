@@ -32,7 +32,7 @@ export default function Simulator(): React.JSX.Element {
         [ ARANCEL NOTARIAL CONSEJO C.N.U. ] // TASAS DE REGISTRO INSC.
       </div>
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center relative z-10">
         
         {/* DESCRIPCIÓN EDITORIAL SUPER POTENTE */}
         <div className="lg:col-span-5 space-y-8 text-left">
@@ -85,16 +85,16 @@ export default function Simulator(): React.JSX.Element {
         </div>
 
         {/* PANEL DE CONSOLA DE AUDITORÍA COMPARATIVA (DARK CON ULTRA CONTRASTE Y CUADRÍCULA DENSA) */}
-        <div className="lg:col-span-7 bg-[#0D2C54] text-white p-6 sm:p-10 md:p-12 shadow-[0_30px_80px_rgba(13,44,84,0.35)] relative overflow-hidden flex flex-col justify-between border border-white/10 rounded-none text-left">
+        <div className="lg:col-span-7 bg-[#0D2C54] text-white p-5 xs:p-6 sm:p-10 md:p-12 shadow-[0_30px_80px_rgba(13,44,84,0.35)] relative overflow-hidden flex flex-col justify-between border border-white/10 rounded-none text-left">
           {/* Malla técnica en el fondo oscuro densa */}
           <div className="absolute inset-0 bg-grid-blueprint-dense-dark opacity-[0.08] pointer-events-none" />
 
           {/* Selector de Solapas Tradicional vs LOMAX */}
-          <div className="flex border-b border-white/10 pb-6 mb-8 relative z-10">
+          <div className="flex border-b border-white/10 pb-4 xs:pb-6 mb-6 xs:mb-8 relative z-10">
             <button
               type="button"
               onClick={() => setActiveTab('lomax')}
-              className={`flex-1 py-3.5 text-[9.5px] sm:text-[10.5px] font-mono uppercase tracking-[0.18em] font-black transition-all cursor-pointer text-center rounded-none ${
+              className={`flex-1 py-2.5 xs:py-3.5 text-[8px] xs:text-[9.5px] sm:text-[10.5px] font-mono uppercase tracking-tight xs:tracking-[0.1em] sm:tracking-[0.18em] font-black transition-all cursor-pointer text-center rounded-none ${
                 activeTab === 'lomax' 
                   ? 'text-[#C5A85A] border-b-2 border-[#C5A85A]' 
                   : 'text-slate-400 border-b border-transparent hover:text-slate-200'
@@ -105,7 +105,7 @@ export default function Simulator(): React.JSX.Element {
             <button
               type="button"
               onClick={() => setActiveTab('tradicional')}
-              className={`flex-1 py-3.5 text-[9.5px] sm:text-[10.5px] font-mono uppercase tracking-[0.18em] font-black transition-all cursor-pointer text-center rounded-none ${
+              className={`flex-1 py-2.5 xs:py-3.5 text-[8px] xs:text-[9.5px] sm:text-[10.5px] font-mono uppercase tracking-tight xs:tracking-[0.1em] sm:tracking-[0.18em] font-black transition-all cursor-pointer text-center rounded-none ${
                 activeTab === 'tradicional' 
                   ? 'text-amber-500 border-b-2 border-amber-500' 
                   : 'text-slate-400 border-b border-transparent hover:text-slate-200'
@@ -116,7 +116,7 @@ export default function Simulator(): React.JSX.Element {
           </div>
 
           {/* Desglose de Números Clave */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-8 border-b border-white/10 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 xs:gap-6 sm:gap-8 pb-6 xs:pb-8 border-b border-white/10 relative z-10">
             <div className="space-y-1.5">
               <p className="text-[8.5px] font-mono text-slate-400 uppercase font-black tracking-widest">Tiempo de Cierre</p>
               <p className={`text-2xl sm:text-3xl font-black font-mono ${activeTab === 'lomax' ? 'text-[#C5A85A]' : 'text-slate-300'}`}>
@@ -138,7 +138,7 @@ export default function Simulator(): React.JSX.Element {
           </div>
 
           {/* GRÁFICO DE BARRAS SEGMENTADO E INTERACTIVO (LOOK PRO-MAX) */}
-          <div className="py-8 space-y-6 relative z-10 border-b border-white/10">
+          <div className="py-6 xs:py-8 space-y-5 sm:space-y-6 relative z-10 border-b border-white/10">
             <p className="text-[8.5px] font-mono text-slate-400 uppercase font-black tracking-widest">
               Distribución Exacta de los Gastos de Cierre
             </p>
@@ -177,7 +177,7 @@ export default function Simulator(): React.JSX.Element {
             </div>
 
             {/* Leyendas descriptivas interactivas con montos */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-[10.5px] text-slate-300">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 xs:gap-4 font-mono text-[9.5px] xs:text-[10.5px] text-slate-300">
               <div className="flex items-center space-x-2.5">
                 <span className="w-2.5 h-2.5 bg-[#C5A85A] shrink-0" />
                 <span className="flex-grow text-slate-400">Impuesto ITP (2% Catastro):</span>
@@ -202,7 +202,7 @@ export default function Simulator(): React.JSX.Element {
           </div>
 
           {/* Costo de Cierre Total y Conclusión */}
-          <div className="pt-8 flex flex-col md:flex-row justify-between items-start gap-8 relative z-10">
+          <div className="pt-6 xs:pt-8 flex flex-col md:flex-row justify-between items-start gap-6 md:gap-8 relative z-10">
             <div className="space-y-1">
               <p className="text-[8.5px] font-mono text-slate-400 uppercase font-black tracking-widest">Gastos Notariales Totales Estimados</p>
               <p className="text-3xl sm:text-4xl font-extrabold text-white font-sans">
@@ -253,7 +253,7 @@ export default function Simulator(): React.JSX.Element {
                     <span className="text-white font-bold text-right">Escrow Custodiado</span>
                   </div>
                   <p className="text-[9px] font-light text-slate-300 border-t border-white/5 pt-3 leading-relaxed">
-                    Planos catastrales y estudio de dominio ya están pre-aprobados por nuestro equipo legal en Montevideo y Maldonado. Escrituras en 48hs hábiles sin riesgo.
+                    Planos catastrales and estudio de dominio ya están pre-aprobados por nuestro equipo legal en Montevideo y Maldonado. Escrituras en 48hs hábiles sin riesgo.
                   </p>
                 </div>
               ) : (

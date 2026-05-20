@@ -115,8 +115,8 @@ export default function Hero({ onOpenAudit }: HeroProps): React.JSX.Element {
       <div className="absolute bottom-[-10%] left-[-8%] w-[800px] h-[800px] rounded-full bg-gradient-to-br from-[#0D2C54]/12 to-[#C5A85A]/8 blur-[160px] pointer-events-none z-0 animate-blob-reverse" />
 
       {/* HEADER EDITORIAL PREMIUM DE ALTA GAMA */}
-      <header className="sticky top-0 z-50 px-4 sm:px-8 lg:px-16 py-4 flex justify-between items-center bg-[#FAF9F6]/85 backdrop-blur-2xl border-b border-[#0D2C54]/8 shadow-[0_4px_30px_rgba(13,44,84,0.015)]">
-        <Logo showText={true} className="w-10 h-10" />
+      <header className="sticky top-0 z-50 px-3 xs:px-6 sm:px-8 lg:px-16 py-3.5 sm:py-4 flex justify-between items-center bg-[#FAF9F6]/85 backdrop-blur-2xl border-b border-[#0D2C54]/8 shadow-[0_4px_30px_rgba(13,44,84,0.015)]">
+        <Logo showText={true} className="w-9 h-9 sm:w-10 sm:h-10" />
         
         <nav className="hidden lg:flex items-center space-x-12 text-[9px] uppercase tracking-[0.2em] font-mono text-[#5C626A] font-black">
           <a href="#auditoria" className="hover:text-[#0D2C54] transition-colors relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-[#C5A85A] hover:after:w-full after:transition-all duration-300">
@@ -135,9 +135,10 @@ export default function Hero({ onOpenAudit }: HeroProps): React.JSX.Element {
 
         <button 
           onClick={onOpenAudit}
-          className="relative overflow-hidden px-5 py-3 bg-[#0D2C54] hover:bg-[#C5A85A] border border-[#0D2C54] font-mono text-[9px] uppercase tracking-widest text-white hover:text-black font-black transition-all duration-300 shadow-[3px_3px_0px_rgba(197,168,90,0.5)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] cursor-pointer rounded-none"
+          className="relative overflow-hidden px-3.5 py-2.5 xs:px-5 xs:py-3 bg-[#0D2C54] hover:bg-[#C5A85A] border border-[#0D2C54] font-mono text-[8px] xs:text-[9px] uppercase tracking-widest text-white hover:text-black font-black transition-all duration-300 shadow-[2.5px_2.5px_0px_rgba(197,168,90,0.5)] hover:shadow-none hover:translate-x-[1.5px] hover:translate-y-[1.5px] cursor-pointer rounded-none shrink-0"
         >
-          Auditar Mi Padrón
+          <span className="xs:inline hidden">Auditar Mi Padrón</span>
+          <span className="xs:hidden">Auditar</span>
         </button>
       </header>
 
@@ -243,8 +244,8 @@ export default function Hero({ onOpenAudit }: HeroProps): React.JSX.Element {
           <div className="absolute inset-0 p-5 sm:p-8 flex flex-col justify-between z-20 bg-gradient-to-t from-black/90 via-transparent to-black/55">
             
             {/* CABEZAL TÉCNICO CON ESTADOS DINÁMICOS */}
-            <div className="flex justify-between items-start gap-4">
-              <div className="space-y-1">
+            <div className="flex flex-col xs:flex-row justify-between items-start xs:items-center gap-3.5 w-full">
+              <div className="space-y-1 text-left">
                 <p className="text-[7px] font-mono text-[#C5A85A] uppercase font-black tracking-[0.2em] drop-shadow-md">
                   {scanStatus === 'idle' ? 'Consola de Análisis' : scanStatus === 'finalizado' ? 'Certificación Aprobada' : 'Escaneo Jurídico Activo'}
                 </p>
@@ -253,8 +254,8 @@ export default function Hero({ onOpenAudit }: HeroProps): React.JSX.Element {
                 </h3>
               </div>
 
-              {/* Selector interactivo de propiedades */}
-              <div className="flex gap-1 bg-black/60 backdrop-blur-md p-1 border border-white/10 rounded-none shrink-0">
+              {/* Selector interactivo de propiedades con scroll horizontal suave en móviles muy pequeños */}
+              <div className="flex gap-1 bg-black/60 backdrop-blur-md p-1 border border-white/10 rounded-none w-full xs:w-auto overflow-x-auto whitespace-nowrap scrollbar-hide py-1 shrink-0 justify-start xs:justify-end">
                 {(['carrasco', 'pocitos', 'punta'] as const).map((key) => (
                   <button
                     key={key}
@@ -263,7 +264,7 @@ export default function Hero({ onOpenAudit }: HeroProps): React.JSX.Element {
                       setScanStatus('idle');
                       setProgress(0);
                     }}
-                    className={`px-2.5 py-1 text-[7px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer ${
+                    className={`px-2 py-1 xs:px-2.5 text-[6.5px] xs:text-[7px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer shrink-0 ${
                       selectedProperty === key ? 'bg-[#C5A85A] text-black font-black' : 'text-slate-300 hover:text-white'
                     }`}
                   >
@@ -320,9 +321,10 @@ export default function Hero({ onOpenAudit }: HeroProps): React.JSX.Element {
 
           </div>
 
-          {/* INDICADOR TEXTUAL EN HOVER */}
+          {/* INDICADOR TEXTUAL EN HOVER / TOUCH */}
           <div className="absolute bottom-4 right-4 z-30 font-mono text-[7px] uppercase tracking-widest text-slate-300 font-black bg-[#0D2C54]/80 px-2.5 py-1.5 select-none pointer-events-none group-hover/scan:opacity-0 transition-opacity duration-300">
-            Pasa el cursor para ver foto fotorrealista
+            <span className="hidden xs:inline">Pasa el cursor para ver foto fotorrealista</span>
+            <span className="xs:hidden">Toca para ver foto real</span>
           </div>
 
         </div>

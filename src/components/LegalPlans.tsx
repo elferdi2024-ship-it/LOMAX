@@ -90,7 +90,7 @@ export default function LegalPlans(): React.JSX.Element {
   ];
 
   return (
-    <section id="planes" className="relative px-4 sm:px-8 lg:px-16 py-14 md:py-20 bg-[#FAF9F6] border-b border-[#0D2C54]/10 overflow-hidden">
+    <section id="planes" className="relative px-4 sm:px-8 lg:px-16 py-10 md:py-20 bg-[#FAF9F6] border-b border-[#0D2C54]/10 overflow-hidden">
       {/* CUADRÍCULA DE PLANOS TÉCNICOS SUTIL Y DENSA */}
       <div className="absolute inset-0 bg-grid-blueprint bg-grid-blueprint-dense opacity-[0.4] pointer-events-none" />
 
@@ -102,7 +102,7 @@ export default function LegalPlans(): React.JSX.Element {
         [ GARANTÍA NOTARIAL REGISTRADA DGR SECCIONAL MONTEVIDEO / MALDONADO ]
       </div>
 
-      <div className="max-w-7xl mx-auto space-y-14 relative z-10">
+      <div className="max-w-7xl mx-auto space-y-10 md:space-y-14 relative z-10">
         
         {/* TITULADO EDITORIAL EDITORIAL */}
         <div className="max-w-3xl space-y-4 text-left">
@@ -123,13 +123,13 @@ export default function LegalPlans(): React.JSX.Element {
         </div>
 
         {/* CONTENEDOR DE PLANES */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-stretch">
           {plans.map((plan) => {
             const isPremium = plan.id === 'plan-premium';
             return (
               <div 
                 key={plan.id}
-                className={`relative p-8 sm:p-10 border transition-all duration-[600ms] flex flex-col justify-between rounded-none shadow-premium group ${plan.bgClass} ${
+                className={`relative p-5 xs:p-6 sm:p-10 border transition-all duration-[600ms] flex flex-col justify-between rounded-none shadow-premium group ${plan.bgClass} ${
                   isPremium 
                     ? 'border-[#C5A85A] shadow-[0_20px_50px_rgba(13,44,84,0.25)] md:-translate-y-2' 
                     : 'border-[#0D2C54]/12 hover:-translate-y-1 hover:shadow-lg'
@@ -144,7 +144,7 @@ export default function LegalPlans(): React.JSX.Element {
                   </div>
                 )}
 
-                <div className="space-y-6">
+                <div className="space-y-5 sm:space-y-6">
                   {/* Encabezado del plan */}
                   <div className="space-y-1.5 text-left">
                     <span className={`text-[8.5px] font-mono uppercase tracking-[0.18em] font-black ${isPremium ? 'text-[#C5A85A]' : 'text-[#7D6F8D]'}`}>
@@ -190,7 +190,7 @@ export default function LegalPlans(): React.JSX.Element {
                           <span className={`text-[10px] font-mono leading-tight ${
                             feature.approved 
                               ? isPremium ? 'text-slate-100' : 'text-[#1A1D20]' 
-                              : isPremium ? 'text-slate-400/60 font-lightLine' : 'text-slate-400 font-light'
+                              : isPremium ? 'text-slate-400/60 font-light' : 'text-slate-400 font-light'
                           }`}>
                             {feature.text}
                           </span>
@@ -201,7 +201,7 @@ export default function LegalPlans(): React.JSX.Element {
                 </div>
 
                 {/* Botón de acción */}
-                <div className="pt-8">
+                <div className="pt-6 sm:pt-8">
                   <button
                     type="button"
                     onClick={() => alert(`Iniciando solicitud para ${plan.name}. Un escribano de LOMAX Proptech se contactará en menos de 2 horas.`)}

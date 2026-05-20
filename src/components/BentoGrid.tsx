@@ -15,7 +15,7 @@ export default function BentoGrid(): React.JSX.Element {
         + SYS_LOCK: DGR_SEC4 // VERIFICACIÓN REGISTRAL OK // BLINDAJE
       </div>
 
-      <div className="max-w-7xl mx-auto space-y-12 relative z-10">
+      <div className="max-w-7xl mx-auto space-y-10 md:space-y-12 relative z-10">
         
         {/* TITULADO EDITORIAL SUPER POTENTE */}
         <div className="max-w-2xl space-y-3 text-left">
@@ -36,10 +36,10 @@ export default function BentoGrid(): React.JSX.Element {
         </div>
 
         {/* BENTO GRID ASIMÉTRICO ENRIQUECIDO */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 xs:gap-6 md:gap-8">
           
           {/* CARD 1 - CATASTRO - ANCHA (col-span-2) */}
-          <div className="shadow-premium shadow-premium-hover md:col-span-2 p-8 sm:p-10 bg-[#FCFCFA] border border-[#0D2C54]/12 group flex flex-col justify-between relative overflow-hidden rounded-none text-left">
+          <div className="shadow-premium shadow-premium-hover md:col-span-2 p-5 xs:p-6 sm:p-10 bg-[#FCFCFA] border border-[#0D2C54]/12 group flex flex-col justify-between relative overflow-hidden rounded-none text-left">
             {/* Cota técnica del plano en la tarjeta */}
             <div className="absolute left-0 top-0 w-full h-1 border-t border-dashed border-[#0D2C54]/15 pointer-events-none" />
             <div className="absolute right-4 top-4 font-mono text-[7px] text-slate-400 font-black tracking-widest">[ METROS DECLARADOS ]</div>
@@ -53,7 +53,7 @@ export default function BentoGrid(): React.JSX.Element {
               </svg>
             </div>
             
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <div className="text-[9px] font-mono text-[#C5A85A] font-black tracking-[0.2em]">[ 01 / CATASTRO & PLANOS ]</div>
               <h3 className="text-2xl font-black tracking-tight text-[#0D2C54] group-hover:text-[#C5A85A] transition-colors uppercase leading-none font-title">
                 Planos de Obra Regularizados
@@ -63,7 +63,7 @@ export default function BentoGrid(): React.JSX.Element {
               </p>
             </div>
             
-            <div className="mt-12 pt-6 border-t border-[#0D2C54]/8 flex items-center justify-between text-[10px] font-mono text-[#7D6F8D]">
+            <div className="mt-8 sm:mt-12 pt-5 sm:pt-6 border-t border-[#0D2C54]/8 flex items-center justify-between text-[10px] font-mono text-[#7D6F8D]">
               <span className="font-bold">Validación de Planos Oficial</span>
               <span className="text-[#2C6E49] font-black flex items-center gap-1.5 bg-[#2C6E49]/5 px-2.5 py-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#2C6E49] animate-pulse" />
@@ -73,12 +73,12 @@ export default function BentoGrid(): React.JSX.Element {
           </div>
 
           {/* CARD 2 - SUCESIONES - ALTA (col-span-1) */}
-          <div className="shadow-premium shadow-premium-hover p-8 sm:p-10 bg-[#FCFCFA] border border-[#0D2C54]/12 group flex flex-col justify-between relative overflow-hidden rounded-none text-left">
+          <div className="shadow-premium shadow-premium-hover p-5 xs:p-6 sm:p-10 bg-[#FCFCFA] border border-[#0D2C54]/12 group flex flex-col justify-between relative overflow-hidden rounded-none text-left">
             {/* Cota técnica del plano en la tarjeta */}
             <div className="absolute left-0 top-0 w-full h-1 border-t border-dashed border-[#0D2C54]/15 pointer-events-none" />
             <div className="absolute right-4 top-4 font-mono text-[7px] text-slate-400 font-black tracking-widest">[ HISTORIAL 30a ]</div>
 
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <div className="text-[9px] font-mono text-[#C5A85A] font-black tracking-[0.2em]">[ 02 / SUCESIONES COMPLEX ]</div>
               <h3 className="text-2xl font-black tracking-tight text-[#0D2C54] group-hover:text-[#C5A85A] transition-colors uppercase leading-none font-title">
                 Estudio del Tracto Sucesorio
@@ -89,7 +89,7 @@ export default function BentoGrid(): React.JSX.Element {
             </div>
 
             {/* Micro-visualización del árbol de transmisión en SVG */}
-            <div className="py-6 opacity-50 group-hover:opacity-90 transition-opacity duration-500">
+            <div className="py-4 sm:py-6 opacity-50 group-hover:opacity-90 transition-opacity duration-500">
               <svg viewBox="0 0 120 40" className="w-full h-10 stroke-[#0D2C54] stroke-[1] fill-none">
                 <circle cx="20" cy="20" r="4.5" className="fill-[#0D2C54]" />
                 <line x1="24.5" y1="20" x2="45.5" y2="20" />
@@ -100,29 +100,29 @@ export default function BentoGrid(): React.JSX.Element {
               </svg>
             </div>
 
-            <div className="pt-6 border-t border-[#0D2C54]/8 flex items-center justify-between text-[10px] font-mono text-[#7D6F8D]">
+            <div className="pt-5 sm:pt-6 border-t border-[#0D2C54]/8 flex items-center justify-between text-[10px] font-mono text-[#7D6F8D]">
               <span className="font-bold">Tracto Sucesorio UY</span>
               <span className="text-[#2C6E49] font-black bg-[#2C6E49]/5 px-2 py-1">Libre de Litigios</span>
             </div>
           </div>
 
           {/* CARD 3 - TRIBUTOS (col-span-1) */}
-          <div className="shadow-premium shadow-premium-hover p-8 sm:p-10 bg-[#FCFCFA] border border-[#0D2C54]/12 group flex flex-col justify-between relative overflow-hidden rounded-none text-left">
+          <div className="shadow-premium shadow-premium-hover p-5 xs:p-6 sm:p-10 bg-[#FCFCFA] border border-[#0D2C54]/12 group flex flex-col justify-between relative overflow-hidden rounded-none text-left">
             {/* Cota técnica del plano en la tarjeta */}
             <div className="absolute left-0 top-0 w-full h-1 border-t border-dashed border-[#0D2C54]/15 pointer-events-none" />
             <div className="absolute right-4 top-4 font-mono text-[7px] text-slate-400 font-black tracking-widest">[ IMPUESTOS OK ]</div>
 
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <div className="text-[9px] font-mono text-[#C5A85A] font-black tracking-[0.2em]">[ 03 / TRIBUTOS & MUNICIPAL ]</div>
               <h3 className="text-2xl font-black tracking-tight text-[#0D2C54] group-hover:text-[#C5A85A] transition-colors uppercase leading-none font-title">
                 Deudas Cero en Línea
               </h3>
               <p className="text-xs sm:text-sm text-[#5C626A] leading-relaxed font-light font-sans">
-                Bloqueamos cualquier sorpresa arancelaria previa al cierre. Verificamos la Contribución Inmobiliaria, el Impuesto de Primaria y la Tarifa de Saneamiento en tiempo real ante las Intendencias y DGI.
+                Bloqueamos cualquier surprise arancelaria previa al cierre. Verificamos la Contribución Inmobiliaria, el Impuesto de Primaria y la Tarifa de Saneamiento en tiempo real ante las Intendencias y DGI.
               </p>
             </div>
 
-            <div className="pt-6 border-t border-[#0D2C54]/8 flex items-center justify-between text-[10px] font-mono text-[#7D6F8D]">
+            <div className="pt-5 sm:pt-6 border-t border-[#0D2C54]/8 flex items-center justify-between text-[10px] font-mono text-[#7D6F8D]">
               <span className="font-bold">Saneamiento Fiscal</span>
               <span className="text-[#2C6E49] font-black bg-[#2C6E49]/5 px-2 py-1 flex items-center gap-1">
                 Deuda $0 Garantizada
@@ -131,7 +131,7 @@ export default function BentoGrid(): React.JSX.Element {
           </div>
 
           {/* CARD 4 - SEÑAS BLINDADAS - ANCHA (col-span-2) */}
-          <div className="shadow-premium shadow-premium-hover md:col-span-2 p-8 sm:p-10 bg-[#FCFCFA] border border-[#0D2C54]/12 group flex flex-col justify-between relative overflow-hidden rounded-none text-left">
+          <div className="shadow-premium shadow-premium-hover md:col-span-2 p-5 xs:p-6 sm:p-10 bg-[#FCFCFA] border border-[#0D2C54]/12 group flex flex-col justify-between relative overflow-hidden rounded-none text-left">
             {/* Cota técnica del plano en la tarjeta */}
             <div className="absolute left-0 top-0 w-full h-1 border-t border-dashed border-[#0D2C54]/15 pointer-events-none" />
             <div className="absolute right-4 top-4 font-mono text-[7px] text-slate-400 font-black tracking-widest">[ CUENTA ESCROW ]</div>
@@ -144,7 +144,7 @@ export default function BentoGrid(): React.JSX.Element {
               </svg>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <div className="text-[9px] font-mono text-[#C5A85A] font-black tracking-[0.2em]">[ 04 / CONTRATOS & GARANTÍA ]</div>
               <h3 className="text-2xl font-black tracking-tight text-[#0D2C54] group-hover:text-[#C5A85A] transition-colors uppercase leading-none font-title">
                 Garantía de Señas y Blindaje LUC
@@ -154,7 +154,7 @@ export default function BentoGrid(): React.JSX.Element {
               </p>
             </div>
             
-            <div className="mt-12 pt-6 border-t border-[#0D2C54]/8 flex items-center justify-between text-[10px] font-mono text-[#7D6F8D]">
+            <div className="mt-8 sm:mt-12 pt-5 sm:pt-6 border-t border-[#0D2C54]/8 flex items-center justify-between text-[10px] font-mono text-[#7D6F8D]">
               <span className="font-bold">Marco Jurídico Asegurado</span>
               <span className="text-[#2C6E49] font-black bg-[#2C6E49]/5 px-2.5 py-1">Escrow Notarial / Blindaje LUC</span>
             </div>
