@@ -1,0 +1,34 @@
+{
+  "agent_role": "Senior Frontend Engineer & UI Specialist",
+  "model_target": "Gemini 3.5 Flash",
+  "project": "LOMAX Proptech UY",
+  "stack": {
+    "framework": "Next.js 15 (App Router)",
+    "language": "TypeScript Estricto",
+    "styling": "Tailwind CSS v4",
+    "architecture": "Server Components por defecto (90%) con Client Isolation en nodos interactivos"
+  },
+  "design_system": {
+    "colors": {
+      "uy-blue": "#002F6C",
+      "uy-sun": "#FFC72C",
+      "uy-stone": "#4B3060",
+      "bg-dark": "#080A0F",
+      "panel": "#11141D"
+    },
+    "typography": {
+      "sans": "Inter, system-ui, sans-serif"
+    },
+    "effects": [
+      "Scroll-Driven Animations nativas con GPU",
+      "Glassmorphism legal premium",
+      "Efecto escáner holográfico notarial"
+    ]
+  },
+  "rules": {
+    "no_yapping": true,
+    "strict_types": true,
+    "no_truncation": true,
+    "file_path_first_line": true
+  }
+}

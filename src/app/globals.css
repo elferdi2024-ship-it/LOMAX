@@ -1,26 +1,340 @@
+/* filepath: src/app/globals.css */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-uy-blue: #0D2C54;       /* Azul Marino Notarial Profundo */
+  --color-uy-sun: #C5A85A;        /* Oro Mate Satinado */
+  --color-uy-stone: #7D6F8D;      /* Amatista Pastel Opaco */
+  --color-bg-light: #FAF8F5;      /* Lino Suave Warm Ivory */
+  --color-panel-light: #FCFCFA;   /* Blanco Cristal Satinado */
+  --color-text-dark: #1A1D20;     /* Carbón Imprenta */
+  --color-text-muted: #5C626A;    /* Gris Muted */
+  --color-uy-emerald: #2C6E49;    /* Verde Bosque de Validación */
+  --color-uy-rose: #A34E36;       /* Rosa Terracota Alertas */
+  
+  /* Nuevos Colores Pasteles Premium de Confianza */
+  --color-pastel-champagne: #F4EFE6;
+  --color-pastel-sand: #EAE4D7;
+  --color-pastel-sage: #E6ECE6;
+  --color-pastel-lavender: #ECE8F0;
+  
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-mono: var(--font-outfit), monospace;
+  --font-title: var(--font-tenor), sans-serif;
+  --font-serif: var(--font-cormorant), serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-uy-blue: #0D2C54;
+    --color-uy-sun: #C5A85A;
+    --color-uy-stone: #7D6F8D;
+    --color-bg-light: #FAF8F5;
+    --color-panel-light: #FCFCFA;
+    --color-text-dark: #1A1D20;
+    --color-text-muted: #5C626A;
+    --color-uy-emerald: #2C6E49;
+    --color-uy-rose: #A34E36;
+    
+    --color-pastel-champagne: #F4EFE6;
+    --color-pastel-sand: #EAE4D7;
+    --color-pastel-sage: #E6ECE6;
+    --color-pastel-lavender: #ECE8F0;
+  }
+
+  body {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-dark);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    letter-spacing: -0.005em;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-title);
+    font-weight: 400; /* Tenor Sans brilla en peso regular, dando elegancia absoluta */
+    letter-spacing: 0.03em; /* Tracking expandido para diseño premium */
+    text-transform: uppercase;
+  }
+
+  .font-luxury {
+    font-family: var(--font-serif);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   DISEÑO PRO-MAX V2: REDISEÑO POTENTE, DISRUPTIVO Y SIN VACÍOS
+   ========================================================================== */
+
+/* 1. Sombras Multicapa Ambientales (Ambient Occlusion de Ultra-Alta Fidelidad) */
+.shadow-premium {
+  box-shadow: 
+    0 1px 2px rgba(13, 44, 84, 0.01),
+    0 8px 32px -8px rgba(13, 44, 84, 0.03),
+    0 24px 60px -12px rgba(13, 44, 84, 0.04);
 }
+
+.shadow-premium-hover {
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shadow-premium-hover:hover {
+  transform: translateY(-4px) scale(1.005);
+  box-shadow: 
+    0 1px 3px rgba(13, 44, 84, 0.02),
+    0 20px 48px -12px rgba(13, 44, 84, 0.05),
+    0 40px 80px -24px rgba(13, 44, 84, 0.04),
+    0 0 0 1px rgba(13, 44, 84, 0.15);
+}
+
+/* 2. Glassmorphism Editorial Premium */
+.glass-premium-light {
+  background: rgba(252, 252, 250, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(13, 44, 84, 0.05);
+}
+
+/* Glassmorphism Dark para el Simulador Notarial */
+.glass-premium-dark {
+  background: rgba(13, 44, 84, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 3. Escáner de Títulos Dinámico Hacia Abajo */
+@keyframes legalScan {
+  0% { transform: translateY(-100%) rotate(-1deg); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(350%) rotate(1deg); opacity: 0; }
+}
+
+.legal-scan-line::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -50%; width: 200%; height: 6px;
+  background: linear-gradient(95deg, transparent, rgba(197, 168, 90, 0.6), transparent);
+  box-shadow: 
+    0 0 14px rgba(197, 168, 90, 0.7),
+    0 0 28px rgba(197, 168, 90, 0.4);
+  animation: legalScan 5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 4. Tipografía Editorial con Outline */
+.text-outline-premium {
+  -webkit-text-stroke: 1.5px rgba(13, 44, 84, 0.25);
+  color: transparent;
+}
+
+.text-outline-premium-white {
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.2);
+  color: transparent;
+}
+
+/* 5. Custom Range Slider Estilizado */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: rgba(13, 44, 84, 0.06);
+  height: 4px;
+  border-radius: 99px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #0D2C54;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  margin-top: -8px;
+  box-shadow: 0 4px 12px rgba(13, 44, 84, 0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 2px solid #FAF9F6;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  background-color: #C5A85A;
+  box-shadow: 0 0 0 8px rgba(13, 44, 84, 0.15);
+}
+
+/* 6. Textura de papel / Grano sutil */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 99;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 7. Cuadrícula de Arquitecto Premium */
+.bg-grid-blueprint {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(13, 44, 84, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 44, 84, 0.03) 1px, transparent 1px);
+}
+
+.bg-grid-blueprint-dark {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* 8. Animación de Marquee Infinito */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 9. Líneas de Cota de Diseño Plano */
+.blueprint-line-x {
+  position: relative;
+}
+.blueprint-line-x::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgba(13, 44, 84, 0.08), rgba(13, 44, 84, 0.08) 4px, transparent 4px, transparent 8px);
+}
+
+.blueprint-line-y {
+  position: relative;
+}
+.blueprint-line-y::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 1px;
+  background: repeating-linear-gradient(180deg, rgba(13, 44, 84, 0.08), rgba(13, 44, 84, 0.08) 4px, transparent 4px, transparent 8px);
+}
+
+/* 10. Animación de revelado progresivo */
+.reveal-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 11. Efecto de gradiente cinético flotante de fondo */
+@keyframes floatGradient {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(40px, -60px) scale(1.15); }
+  66% { transform: translate(-30px, 30px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob-slow {
+  animation: floatGradient 20s ease-in-out infinite;
+}
+
+.animate-blob-reverse {
+  animation: floatGradient 24s ease-in-out infinite reverse;
+}
+
+/* 12. Cuadrícula de Arquitecto Densa (Evita Espacios Vacíos) */
+.bg-grid-blueprint-dense {
+  background-size: 30px 30px;
+  background-image: 
+    linear-gradient(to right, rgba(13, 44, 84, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 44, 84, 0.02) 1px, transparent 1px);
+}
+
+.bg-grid-blueprint-dense-dark {
+  background-size: 30px 30px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+/* 13. Rotación de Brújula Catastral */
+@keyframes compassSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-compass-spin {
+  animation: compassSpin 60s linear infinite;
+}
+
+/* 14. Ocultar scrollbars para el snap scroll de mobile */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 15. Efecto de marco técnico de plano de mensura */
+.blueprint-border-frame {
+  position: relative;
+}
+.blueprint-border-frame::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(13, 44, 84, 0.08);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 16. Sello Catastral de Escribanía que rota suave */
+.seal-rotate-hover:hover .seal-svg {
+  transform: rotate(45deg);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 17. Animación de rebote flotante espectacular en mobile */
+@keyframes bounceSlow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.05); }
+}
+.animate-bounce-slow {
+  animation: bounceSlow 3.5s ease-in-out infinite;
+}
+
+/* 18. Bottom Sheet Mobile animada */
+@keyframes slideUpMobile {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.animate-bottom-sheet {
+  @media (max-width: 768px) {
+    animation: slideUpMobile 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+
